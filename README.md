@@ -1,5 +1,4 @@
 # Assignment Cover Sheet
-
 **Student Name:** Shreyanka Thotappa Shetty  
 **Student Number:** 20105735  
 **Programme:** MSc in Information Systems with Computing 
@@ -9,20 +8,78 @@
 **Submission Date:** 13 December 2026  
 
 ### Declaration
-
 By submitting this assignment, I am confirming that:
-
 - This assignment is all my own work;
 - Any sources used have been referenced;
 - I have followed the Generative AI instructions/ scale set out in the Assignment Brief;
 - I have read the College rules regarding academic integrity in the QAH Part B Section 3, and the Generative AI Guidelines, and understand that penalties will be applied accordingly if work is found not to be my/our own.
 - I understand that all work submitted may be code-matched report to show any similarities with other work.
-
 ---
-
 # Hospital UV Disinfection Robot Workflow Simulation
-
 ## 1. Introduction
-
 This project aims to develop a web-based information system that simulates workflow of hospital UV disinfection robot. Application will allow hospital staff to manage hospital rooms, disinfection requests, room obstacles and robot configurations. System will also simulate robot battery checks, navigation, obstacle avoidance and estimated UV coverage.
 This project is an independent academic proof of concept. It uses simulated data and does not involve a physical robot, real patient information or clinical validation of disinfection.
+
+## 2. Organisation Background and Justification
+### 2.1 Organisation Background
+Akara Robotics is a Dublin based healthcare robotics company that develops robotic solutions, including UV disinfection robots for healthcare environments.
+
+### 2.2 Reason for Selecting Organisation
+I selected this organisation because its work demonstrates how robotics and information systems can support hospital operations. Proposed application is inspired by hospital disinfection workflow. It combines data management with a software simulation of robot operations. Application is an independent academic project and is not an official product of Akara Robotics.
+
+## 3. System Requirements
+### 3.1 Functional Requirements
+| ID | Requirement | Description |
+|---|---|---|
+| FR01 | Hospital Room Management | Create, view, update and delete hospital room details |
+| FR02 | Disinfection Request Management | Create, view, update and delete disinfection requests |
+| FR03 | Obstacle Management | Add, view, reposition and remove obstacles within a room |
+| FR04 | Robot Configuration | Create, view, update and delete simulated robot configurations |
+| FR05 | Robot Readiness Check | Check battery level and fault conditions before starting simulation |
+| FR06 | Robot Navigation | Simulate robot movement within a two dimensional room layout |
+| FR07 | Obstacle Avoidance | Calculate an alternative route when an obstacle blocks robot's path |
+| FR08 | UV Coverage Simulation | Estimate UV coverage within room using a simplified simulation |
+| FR09 | Results Dashboard | Display robot status, remaining battery and estimated UV coverage |
+| FR10 | Simulation History | Save and view previous simulation results |
+| FR11 | Input Validation | Validate user inputs and display appropriate error messages |
+
+### 3.2 Non Functional Requirements
+| ID | Requirement | Description |
+|---|---|---|
+| NFR01 | Usability | Application should provide a simple and user friendly interface |
+| NFR02 | Performance | Application should respond to user actions without unnecessary delays |
+| NFR03 | Security | Database credentials should be protected and SQL queries should use parameters to prevent SQL injection |
+| NFR04 | Reliability | System should handle invalid inputs and errors without crashing |
+| NFR05 | Maintainability | Code should be simple, organised and easy to understand and modify |
+| NFR06 | Compatibility | Application should work on modern web browsers |
+| NFR07 | Data Integrity | Database should maintain valid and consistent records |
+| NFR08 | Privacy | Application should use simulated data without real patient information |
+
+### 3.3 System Requirements
+A complete hospital robot disinfection system would include:
+- Hospital room and disinfection request management
+- Staff accounts and access control
+- Physical robot monitoring and control
+- Battery monitoring and automatic charging
+- Room mapping and obstacle detection
+- UV disinfection monitoring and safety checks
+- Disinfection history and reporting
+- Robot maintenance and fault alerts
+
+### 3.4 Proof of Concept Scope
+Proposed application will focus on:
+- CRUD operations for rooms, requests, obstacles and robot configurations
+- Simulated battery and fault checks
+- Robot navigation and obstacle avoidance
+- Estimated UV coverage
+- Simulation results and history
+Physical robot control, automatic charging, staff authentication and clinical safety validation are outside the scope of this project.
+
+### 3.5 Data Requirements
+| Data | Details | Operations |
+|---|---|---|
+| Hospital Rooms | Room name, type, width and length | CRUD |
+| Disinfection Requests | Room, request date and status | CRUD |
+| Room Obstacles | Room, obstacle name and position | CRUD |
+| Robot Configurations | Robot name, battery level and fault status | CRUD |
+| Simulation Results | Request, robot, remaining battery, estimated UV coverage and outcome | Create, Read |
