@@ -1,0 +1,27 @@
+{
+  "name": "hospital-uv-disinfection-robot-simulation",
+  "version": "1.0.0",
+  "description": "Hospital UV Disinfection Robot Workflow Simulation",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shreyankathotappa/Hospital-UV-Disinfection-Robot-Simulation.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/shreyankathotappa/Hospital-UV-Disinfection-Robot-Simulation/issues"
+  },
+  "homepage": "https://github.com/shreyankathotappa/Hospital-UV-Disinfection-Robot-Simulation#readme",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "msnodesqlv8": "^6.3.0",
+    "mssql": "^12.8.4"
+  }
+}
