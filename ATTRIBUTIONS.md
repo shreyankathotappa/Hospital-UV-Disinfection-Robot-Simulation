@@ -10,3 +10,4 @@ This file will be updated throughout development process to record further assis
 - Node.js and Express backend configuration
 - SQL Server connection using Windows Authentication
 - Troubleshooting ODBC driver connection issue
+- Generation and modification of JavaScript code in `index.js` for Hospital Rooms CRUD API endpoints
