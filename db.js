@@ -1,11 +1,13 @@
 require('dotenv').config();
-const sql = require('mssql/msnodesqlv8');
+const sql = require('mssql');
 const config = {
     server: process.env.DB_SERVER,
+    port: Number(process.env.DB_PORT),
     database: process.env.DB_DATABASE,
-    driver: 'ODBC Driver 18 for SQL Server',
+    user: process.env.DB_USER,
+    password: process.env.DB_PASSWORD,
     options: {
-        trustedConnection: true,
+        encrypt: true,
         trustServerCertificate: true
     }
 };

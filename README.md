@@ -86,7 +86,7 @@ Physical robot control, automatic charging, staff authentication and clinical sa
 
 ## 4. System Implementation
 ### 4.1 Backend Development
-Backend uses Node.js, Express.js and Microsoft SQL Server. Database connectivity is established using Windows Authentication and ODBC Driver 18 for SQL Server. Environment variables are stored in a local .env file, which is excluded from GitHub.
+Backend uses Node.js, Express.js and Microsoft SQL Server. Database connectivity is established using Tedious driver through mssql package, SQL Server Authentication and a dedicated application login with limited database permissions. TCP/IP is configured locally using 127.0.0.1 and port 1433. Environment variables are stored in a local .env file, which is excluded from GitHub. Original msnodesqlv8 driver was replaced because Windows Application Control blocked its unsigned native component. Database connectivity and all six planned regression tests passed after switching to new driver without disabling Windows security.
 
 ### 4.2 Hospital Rooms Management
 | Method | API Endpoint | Operation |
