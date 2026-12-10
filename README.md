@@ -139,5 +139,20 @@ Module includes:
 - Room existence validation
 - INNER JOIN to display hospital room names
 - Appropriate HTTP status codes and error messages
-14 manual API tests were conducted using Postman, including 4 positive and 10 negative tests. All tests passed based on observed responses. Two additional GET requests verified update and
-deletion operations.
+14 manual API tests were conducted using Postman, including 4 positive and 10 negative tests. All tests passed. Two additional GET requests verified update and deletion operations.
+
+### 4.5 Robot Configurations Management
+| Method | API Endpoint | Description |
+|---|---|---|
+| GET | /api/robots | Retrieve all robots |
+| POST | /api/robots | Create a robot |
+| PUT | /api/robots/:id | Update a robot |
+| DELETE | /api/robots/:id | Delete a robot |
+Module includes:
+- Parameterised SQL queries
+- Robot name and ID validation
+- Battery level validation between 0 and 100
+- Boolean fault status validation
+- Foreign key protection for robots with simulation results
+- Appropriate HTTP status codes and error messages
+14 manual API tests were conducted using Postman, including 4 positive and 10 negative tests. All 14 tests passed. Two additional GET requests successfully verified update and deletion operations.

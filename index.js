@@ -505,6 +505,128 @@ app.delete('/api/obstacles/:id', async (req, res) => {
             message: 'Database error'});
     }
 });
+// Robot Configurations - GET
+app.get('/api/robots', async (req, res) => {
+    try {
+        const pool = await connectDB();
+        const result = await pool.request()
+            .query('SELECT * FROM RobotConfigurations');
+        res.json(result.recordset);
+    } catch (error) {
+        res.status(500).json({
+            message: 'Database error'});
+    }
+});
+// Robot Configurations - POST
+app.post('/api/robots', async (req, res) => {
+    const { RobotName, BatteryLevel, FaultStatus } = req.body || {};
+    if (
+        typeof RobotName !== 'string' ||
+        RobotName.trim() === '' ||
+        RobotName.length > 100 ||
+        !Number.isInteger(BatteryLevel) ||
+        BatteryLevel < 0 ||
+        BatteryLevel > 100 ||
+        typeof FaultStatus !== 'boolean'
+    ) {
+        return res.status(400).json({
+            message: 'Invalid robot details'});
+    }
+    try {
+        const pool = await connectDB();
+        await pool.request()
+            .input('RobotName', sql.VarChar(100), RobotName.trim())
+            .input('BatteryLevel', sql.Int, BatteryLevel)
+            .input('FaultStatus', sql.Bit, FaultStatus)
+            .query(`
+                INSERT INTO RobotConfigurations
+                (RobotName, BatteryLevel, FaultStatus)
+                VALUES
+                (@RobotName, @BatteryLevel, @FaultStatus)
+            `);
+        res.status(201).json({
+            message: 'Robot created successfully'});
+    } catch (error) {
+        res.status(500).json({
+            message: 'Database error'});
+    }
+});
+// Robot Configurations - PUT
+app.put('/api/robots/:id', async (req, res) => {
+    const id = Number(req.params.id);
+    if (!Number.isInteger(id) || id <= 0 || id > 2147483647) {
+        return res.status(400).json({
+            message: 'Invalid robot ID'});
+    }
+    const { RobotName, BatteryLevel, FaultStatus } = req.body || {};
+    if (
+        typeof RobotName !== 'string' ||
+        RobotName.trim() === '' ||
+        RobotName.length > 100 ||
+        !Number.isInteger(BatteryLevel) ||
+        BatteryLevel < 0 ||
+        BatteryLevel > 100 ||
+        typeof FaultStatus !== 'boolean'
+    ) {
+        return res.status(400).json({
+            message: 'Invalid robot details'});
+    }
+    try {
+        const pool = await connectDB();
+        const result = await pool.request()
+            .input('RobotID', sql.Int, id)
+            .input('RobotName', sql.VarChar(100), RobotName.trim())
+            .input('BatteryLevel', sql.Int, BatteryLevel)
+            .input('FaultStatus', sql.Bit, FaultStatus)
+            .query(`
+                UPDATE RobotConfigurations
+                SET RobotName = @RobotName,
+                    BatteryLevel = @BatteryLevel,
+                    FaultStatus = @FaultStatus
+                WHERE RobotID = @RobotID
+            `);
+        if (result.rowsAffected[0] === 0) {
+            return res.status(404).json({
+                message: 'Robot not found'
+            });
+        }
+        res.json({
+            message: 'Robot updated successfully'
+        });
+    } catch (error) {
+        res.status(500).json({
+            message: 'Database error'});
+    }
+});
+// Robot Configurations - DELETE
+app.delete('/api/robots/:id', async (req, res) => {
+    const id = Number(req.params.id);
+    if (!Number.isInteger(id) || id <= 0 || id > 2147483647) {
+        return res.status(400).json({
+            message: 'Invalid robot ID'});
+    }
+    try {
+        const pool = await connectDB();
+        const result = await pool.request()
+            .input('RobotID', sql.Int, id)
+            .query(`
+                DELETE FROM RobotConfigurations
+                WHERE RobotID = @RobotID`);
+        if (result.rowsAffected[0] === 0) {
+            return res.status(404).json({
+                message: 'Robot not found'});
+        }
+        res.json({
+            message: 'Robot deleted successfully'});
+    } catch (error) {
+        if (error.number === 547) {
+            return res.status(409).json({
+                message: 'Robot has simulation results and cannot be deleted'});
+        }
+        res.status(500).json({
+            message: 'Database error'});
+    }
+});
 app.listen(process.env.PORT, () => {
     console.log('Server running on port ' + process.env.PORT);
 });
