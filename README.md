@@ -104,3 +104,21 @@ Module includes:
 - Foreign key protection during room deletion
 - Appropriate HTTP status codes and error messages
 All 11 planned manual API test cases were successfully executed using Postman, including positive and negative tests.
+
+### 4.3 Disinfection Requests Management
+| Method | API Endpoint | Operation |
+|---|---|---|
+| GET | /api/requests | Retrieve requests |
+| POST | /api/requests | Create a request |
+| PUT | /api/requests/:id | Update a request |
+| DELETE | /api/requests/:id | Delete a request |
+Module includes:
+- Parameterised SQL queries
+- Automatic request date and initial Pending status
+- Room ID and request ID validation
+- Request status validation
+- Retrieval of room names using an SQL INNER JOIN
+- Foreign key protection
+- Protection of requests with saved simulation results
+- Appropriate HTTP status codes and error messages
+All 14 planned manual API test cases were successfully executed using Postman, including 4 positive and 10 negative tests. Additional GET requests confirmed that updated records were saved and deleted records were removed successfully.
