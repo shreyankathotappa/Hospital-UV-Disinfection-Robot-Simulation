@@ -13,3 +13,6 @@ This file will be updated throughout development process to record further assis
 - Generation and modification of JavaScript code in `index.js` for Hospital Rooms CRUD API endpoints
 - Implementation of parameterised SQL queries, INNER JOIN and request status validation in `index.js`
 - Implementation of foreign key error handling and simulation history protection using NOT EXISTS in `index.js`
+- Troubleshooting Windows Application Control issue affecting msnodesqlv8 driver
+- Assistance with SQL Server authentication, application login creation and local TCP/IP configuration
+- Generation and modification of database connection code in `db.js` using Tedious driver
