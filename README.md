@@ -83,3 +83,24 @@ Physical robot control, automatic charging, staff authentication and clinical sa
 | Room Obstacles | Room, obstacle name and position | CRUD |
 | Robot Configurations | Robot name, battery level and fault status | CRUD |
 | Simulation Results | Request, robot, remaining battery, estimated UV coverage and outcome | Create, Read |
+
+## 4. System Implementation
+### 4.1 Backend Development
+Backend uses Node.js, Express.js and Microsoft SQL Server. Database connectivity is established using Windows Authentication and ODBC Driver 18 for SQL Server. Environment variables are stored in a local .env file, which is excluded from GitHub.
+
+### 4.2 Hospital Rooms Management
+| Method | API Endpoint | Operation |
+|---|---|---|
+| GET | /api/rooms | Retrieve rooms |
+| POST | /api/rooms | Create a room |
+| PUT | /api/rooms/:id | Update a room |
+| DELETE | /api/rooms/:id | Delete a room |
+Module includes:
+- Parameterised SQL queries
+- Room name and type validation
+- Room dimensions between 1 and 50 grid cells
+- Room ID validation
+- Obstacle boundary validation during room resizing
+- Foreign key protection during room deletion
+- Appropriate HTTP status codes and error messages
+All 11 planned manual API test cases were successfully executed using Postman, including positive and negative tests.
