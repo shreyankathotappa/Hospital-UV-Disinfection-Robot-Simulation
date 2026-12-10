@@ -156,3 +156,28 @@ Module includes:
 - Foreign key protection for robots with simulation results
 - Appropriate HTTP status codes and error messages
 14 manual API tests were conducted using Postman, including 4 positive and 10 negative tests. All 14 tests passed. Two additional GET requests successfully verified update and deletion operations.
+
+### 4.6 Robot Simulation and Results Management
+Simulation uses DepthFirst Search (DFS) to navigate a room, avoid obstacles and estimate UV coverage.
+| Method | API Endpoint | Description |
+|---|---|---|
+| POST | /api/simulation | Run and save simulation |
+| GET | /api/results | Retrieve simulation history |
+Module includes:
+- Battery and fault status checks
+- Grid based navigation and obstacle avoidance
+- Estimated UV coverage calculation
+- Automatic request status and battery updates
+- Simulation history storage
+- SQL transaction for related database updates
+- Prevention of repeated simulation of completed requests
+Seven manual API tests were conducted using Postman. All seven tests passed.
+Ward simulation achieved:
+- Estimated UV coverage: 100%
+- Remaining battery: 87%
+- Free cells visited: 62 out of 62
+- Robot movements: 67
+- Outcome: Completed
+Limitations:
+Minimum starting battery is 20% and battery consumption is 1% every five movements. These are
+simplified prototype assumptions. Coverage represents visited free cells rather than actual clinical UV disinfection effectiveness. DFS does not guarantee shortest route. Testing covered representative scenarios, not all possible edge cases.
