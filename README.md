@@ -122,3 +122,22 @@ Module includes:
 - Protection of requests with saved simulation results
 - Appropriate HTTP status codes and error messages
 All 14 planned manual API test cases were successfully executed using Postman, including 4 positive and 10 negative tests. Additional GET requests confirmed that updated records were saved and deleted records were removed successfully.
+
+### 4.4 Room Obstacles Management
+| Method | API Endpoint | Description |
+|---|---|---|
+| GET | /api/obstacles | Retrieve all obstacles |
+| POST | /api/obstacles | Create an obstacle |
+| PUT | /api/obstacles/:id | Update an obstacle |
+| DELETE | /api/obstacles/:id | Delete an obstacle |
+Module includes:
+- Parameterised SQL queries
+- Room and obstacle ID validation
+- Obstacle name and coordinate validation
+- Room boundary validation
+- Duplicate obstacle position prevention
+- Room existence validation
+- INNER JOIN to display hospital room names
+- Appropriate HTTP status codes and error messages
+14 manual API tests were conducted using Postman, including 4 positive and 10 negative tests. All tests passed based on observed responses. Two additional GET requests verified update and
+deletion operations.
