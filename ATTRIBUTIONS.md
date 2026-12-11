@@ -10,5 +10,5 @@ ChatGPT was used to assist with:
 - Assistance with robot simulation logic in 'simulation.js'
 - Frontend JavaScript development in 'public/script.js'
 - CRUD code restructuring in 'rooms.js' and 'index.js'
-- Unit test suggestions and implementation assistance in 'rooms.test.js'
+- Unit test suggestions and implementation assistance
 - Nager.Date API selection and integration in 'holiday.js', 'index.js' and frontend files
