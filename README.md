@@ -14,18 +14,20 @@ By submitting this assignment, I am confirming that:
 - I have followed the Generative AI instructions/ scale set out in the Assignment Brief;
 - I have read the College rules regarding academic integrity in the QAH Part B Section 3, and the Generative AI Guidelines, and understand that penalties will be applied accordingly if work is found not to be my/our own.
 - I understand that all work submitted may be code-matched report to show any similarities with other work.
----
+
 # Hospital UV Disinfection Robot Workflow Simulation
 ## 1. Introduction
-This project aims to develop a web-based information system that simulates workflow of hospital UV disinfection robot. Application will allow hospital staff to manage hospital rooms, disinfection requests, room obstacles and robot configurations. System will also simulate robot battery checks, navigation, obstacle avoidance and estimated UV coverage.
-This project is an independent academic proof of concept. It uses simulated data and does not involve a physical robot, real patient information or clinical validation of disinfection.
+This web based information system simulates a hospital UV disinfection robot workflow. It supports room management, disinfection requests, obstacle management, robot configurations, navigation, estimated UV coverage and disinfection planning. Application is an independent academic proof of concept using simulated data without physical robot integration, patient information or clinical validation.
 
 ## 2. Organisation Background and Justification
 ### 2.1 Organisation Background
-Akara Robotics is a Dublin based healthcare robotics company that develops robotic solutions, including UV disinfection robots for healthcare environments.
+Akara Robotics is a Dublin based healthcare robotics company that develops solutions, including UV disinfection robots for hospitals.
 
 ### 2.2 Reason for Selecting Organisation
-I selected this organisation because its work demonstrates how robotics and information systems can support hospital operations. Proposed application is inspired by hospital disinfection workflow. It combines data management with a software simulation of robot operations. Application is an independent academic project and is not an official product of Akara Robotics.
+I selected Akara Robotics because its work demonstrates how robotics and information systems can support hospital operations. Application combines data management with a simulation of hospital robot disinfection workflows.
+
+### 2.3 Existing System and Workflow
+Akara Robotics developed Violet, a UV disinfection robot for healthcare environments [1]. In December 2024, Trinity College Dublin reported deployment of two Akara decontamination robots at Friarage Hospital, supporting cleaning staff through autonomous navigation and digital workflow management [2]. Akara's technology combines autonomous UV disinfection robots with digital room monitoring and workflow management [3]. Proposed application simulates selected aspects of this workflow without reproducing Akara's proprietary software.
 
 ## 3. System Requirements
 ### 3.1 Functional Requirements
@@ -37,11 +39,12 @@ I selected this organisation because its work demonstrates how robotics and info
 | FR04 | Robot Configuration | Create, view, update and delete simulated robot configurations |
 | FR05 | Robot Readiness Check | Check battery level and fault conditions before starting simulation |
 | FR06 | Robot Navigation | Simulate robot movement within a two dimensional room layout |
-| FR07 | Obstacle Avoidance | Calculate an alternative route when an obstacle blocks robot's path |
+| FR07 | Obstacle Avoidance | Navigate around obstacles within room |
 | FR08 | UV Coverage Simulation | Estimate UV coverage within room using a simplified simulation |
 | FR09 | Results Dashboard | Display robot status, remaining battery and estimated UV coverage |
 | FR10 | Simulation History | Save and view previous simulation results |
 | FR11 | Input Validation | Validate user inputs and display appropriate error messages |
+| FR12 | Disinfection Planning | Check proposed dates using an external public holiday API and provide staffing advisories |
 
 ### 3.2 Non Functional Requirements
 | ID | Requirement | Description |
@@ -67,13 +70,7 @@ A complete hospital robot disinfection system would include:
 - Robot maintenance and fault alerts
 
 ### 3.4 Proof of Concept Scope
-Proposed application will focus on:
-- CRUD operations for rooms, requests, obstacles and robot configurations
-- Simulated battery and fault checks
-- Robot navigation and obstacle avoidance
-- Estimated UV coverage
-- Simulation results and history
-Physical robot control, automatic charging, staff authentication and clinical safety validation are outside the scope of this project.
+Application implements functional requirements listed in Section 3.1 using simulated data. Physical robot control, automatic charging, staff authentication and clinical safety validation are outside project scope.
 
 ### 3.5 Data Requirements
 | Data | Details | Operations |
@@ -86,98 +83,155 @@ Physical robot control, automatic charging, staff authentication and clinical sa
 
 ## 4. System Implementation
 ### 4.1 Backend Development
-Backend uses Node.js, Express.js and Microsoft SQL Server. Database connectivity is established using Tedious driver through mssql package, SQL Server Authentication and a dedicated application login with limited database permissions. TCP/IP is configured locally using 127.0.0.1 and port 1433. Environment variables are stored in a local .env file, which is excluded from GitHub. Original msnodesqlv8 driver was replaced because Windows Application Control blocked its unsigned native component. Database connectivity and all six planned regression tests passed after switching to new driver without disabling Windows security.
+Backend uses Node.js, Express.js and SQL Server with mssql package, a dedicated database login and protected environment variables. msnodesqlv8 driver was replaced with Tedious due to Windows Application Control restrictions. All six regression tests passed after migration.
 
-### 4.2 Hospital Rooms Management
-| Method | API Endpoint | Operation |
+### 4.2 CRUD Implementation
+| Module | API Endpoint | Operations |
 |---|---|---|
-| GET | /api/rooms | Retrieve rooms |
-| POST | /api/rooms | Create a room |
-| PUT | /api/rooms/:id | Update a room |
-| DELETE | /api/rooms/:id | Delete a room |
-Module includes:
-- Parameterised SQL queries
-- Room name and type validation
-- Room dimensions between 1 and 50 grid cells
-- Room ID validation
-- Obstacle boundary validation during room resizing
-- Foreign key protection during room deletion
-- Appropriate HTTP status codes and error messages
-All 11 planned manual API test cases were successfully executed using Postman, including positive and negative tests.
+| Hospital Rooms | /api/rooms | CRUD |
+| Disinfection Requests | /api/requests | CRUD |
+| Room Obstacles | /api/obstacles | CRUD |
+| Robot Configurations | /api/robots | CRUD |
+All modules use GET, POST, PUT and DELETE, with record IDs required for PUT and DELETE. Common features include parameterised queries, input validation and error handling.
+| Module | Specific Validations |
+|---|---|
+| Rooms | Dimensions (1–50), obstacle boundaries and foreign key protection |
+| Requests | Room existence, valid status and simulation history protection |
+| Obstacles | Valid coordinates, room boundaries and duplicate positions |
+| Robots | Battery level (0–100), Boolean fault status and foreign key protection |
 
-### 4.3 Disinfection Requests Management
-| Method | API Endpoint | Operation |
-|---|---|---|
-| GET | /api/requests | Retrieve requests |
-| POST | /api/requests | Create a request |
-| PUT | /api/requests/:id | Update a request |
-| DELETE | /api/requests/:id | Delete a request |
-Module includes:
-- Parameterised SQL queries
-- Automatic request date and initial Pending status
-- Room ID and request ID validation
-- Request status validation
-- Retrieval of room names using an SQL INNER JOIN
-- Foreign key protection
-- Protection of requests with saved simulation results
-- Appropriate HTTP status codes and error messages
-All 14 planned manual API test cases were successfully executed using Postman, including 4 positive and 10 negative tests. Additional GET requests confirmed that updated records were saved and deleted records were removed successfully.
-
-### 4.4 Room Obstacles Management
-| Method | API Endpoint | Description |
-|---|---|---|
-| GET | /api/obstacles | Retrieve all obstacles |
-| POST | /api/obstacles | Create an obstacle |
-| PUT | /api/obstacles/:id | Update an obstacle |
-| DELETE | /api/obstacles/:id | Delete an obstacle |
-Module includes:
-- Parameterised SQL queries
-- Room and obstacle ID validation
-- Obstacle name and coordinate validation
-- Room boundary validation
-- Duplicate obstacle position prevention
-- Room existence validation
-- INNER JOIN to display hospital room names
-- Appropriate HTTP status codes and error messages
-14 manual API tests were conducted using Postman, including 4 positive and 10 negative tests. All tests passed. Two additional GET requests verified update and deletion operations.
-
-### 4.5 Robot Configurations Management
-| Method | API Endpoint | Description |
-|---|---|---|
-| GET | /api/robots | Retrieve all robots |
-| POST | /api/robots | Create a robot |
-| PUT | /api/robots/:id | Update a robot |
-| DELETE | /api/robots/:id | Delete a robot |
-Module includes:
-- Parameterised SQL queries
-- Robot name and ID validation
-- Battery level validation between 0 and 100
-- Boolean fault status validation
-- Foreign key protection for robots with simulation results
-- Appropriate HTTP status codes and error messages
-14 manual API tests were conducted using Postman, including 4 positive and 10 negative tests. All 14 tests passed. Two additional GET requests successfully verified update and deletion operations.
-
-### 4.6 Robot Simulation and Results Management
-Simulation uses DepthFirst Search (DFS) to navigate a room, avoid obstacles and estimate UV coverage.
-| Method | API Endpoint | Description |
+### 4.3 Robot Simulation
+Simulation uses Depth First Search (DFS) for navigation and obstacle avoidance
+- Minimum starting battery: 20%, with no active fault
+- Battery consumption: 1% every five movements
+- Estimated UV coverage: percentage of free cells visited
+- SQL transactions maintain consistent results, request status and battery updates
+- Completed requests cannot be simulated again
+| Method | Endpoint | Operation |
 |---|---|---|
 | POST | /api/simulation | Run and save simulation |
-| GET | /api/results | Retrieve simulation history |
-Module includes:
-- Battery and fault status checks
-- Grid based navigation and obstacle avoidance
-- Estimated UV coverage calculation
-- Automatic request status and battery updates
-- Simulation history storage
-- SQL transaction for related database updates
-- Prevention of repeated simulation of completed requests
-Seven manual API tests were conducted using Postman. All seven tests passed.
-Ward simulation achieved:
-- Estimated UV coverage: 100%
-- Remaining battery: 87%
-- Free cells visited: 62 out of 62
-- Robot movements: 67
-- Outcome: Completed
-Limitations:
-Minimum starting battery is 20% and battery consumption is 1% every five movements. These are
-simplified prototype assumptions. Coverage represents visited free cells rather than actual clinical UV disinfection effectiveness. DFS does not guarantee shortest route. Testing covered representative scenarios, not all possible edge cases.
+| GET | /api/results | Retrieve history |
+
+### 4.4 Frontend Development
+| File | Responsibility |
+|---|---|
+| public/index.html | User interface |
+| public/script.js | API calls and DOM updates |
+| public/style.css | Styling and grid visualisation |
+Express serves frontend using static middleware
+
+### 4.5 External API Integration
+Nager.Date provides Irish public holiday data through 'holiday.js'. Application checks proposed disinfection dates and provides staffing advisories
+Endpoint: GET /api/holidays/:date
+Integration includes date validation, five second timeout and service failure handling
+
+### 4.6 Testing
+| Test Category | Tests | Result |
+|---|---:|---|
+| Hospital Rooms API | 11 | Pass |
+| Disinfection Requests API | 14 | Pass |
+| Room Obstacles API | 14 | Pass |
+| Robot Configurations API | 14 | Pass |
+| Robot Simulation API | 7 | Pass |
+| Frontend Integration | 9 | Pass |
+| Driver Migration Regression | 6 | Pass |
+| CRUD Refactoring Regression | 4 | Pass |
+| External API and Frontend | 8 | Pass |
+| Automated Unit Tests | 6 | Pass |
+| **Total** | **93** | **Pass** |
+Manual testing covered CRUD operations, invalid inputs, database constraints, robot readiness, simulation results, frontend updates and external service failures. Automated tests in 'rooms.test.js' covered all four Hospital Rooms CRUD handlers, invalid dimensions and missing records using mock database responses. Additional GET requests and initial data retrieval checks were performed separately.
+
+#### Simulation Results
+| Metric | Ward A | Theatre 1 |
+|---|---|---|
+| Estimated UV coverage | 100% | 100% |
+| Free cells visited | 62/62 | 98/98 |
+| Movements | 67 | 111 |
+| Starting battery | 100% | 87% |
+| Remaining battery | 87% | 65% |
+| Outcome | Completed | Completed |
+
+## 5. System Architecture
+
+Application uses a three tier architecture
+```text
+Frontend (HTML, CSS, JavaScript)
+              ↕
+        REST API (JSON)
+              ↕
+Backend (Node.js and Express.js) ↔ Nager.Date API
+              ↕
+    Microsoft SQL Server
+```
+Frontend uses Fetch API to communicate with backend and updates DOM without reloading page. Backend manages database operations and retrieves external public holiday data.
+
+## 6. Database Design
+Database uses Microsoft SQL Server with five related tables.
+| Table | Primary Key | Foreign Keys |
+|---|---|---|
+| HospitalRooms | RoomID | - |
+| DisinfectionRequests | RequestID | RoomID |
+| RoomObstacles | ObstacleID | RoomID |
+| RobotConfigurations | RobotID | - |
+| SimulationResults | ResultID | RequestID, RobotID |
+Data integrity is maintained through database constraints and transactions. Database structure and sample data are provided in 'Database.sql'.
+
+## 7. Installation and Execution
+### Prerequisites
+- Node.js and npm
+- Microsoft SQL Server Express
+- SQL Server Management Studio (SSMS)
+- Internet connection for public holiday API
+
+### Setup
+1. Clone GitHub repository
+2. Execute 'Database.sql' in SSMS
+3. Enable SQL Server Authentication and local TCP/IP on port 1433
+4. Create a SQL login with read and write permissions for project database
+5. Copy '.env.example' to '.env' and configure database credentials
+6. Install dependencies:
+   ```bash
+   npm install
+   ```
+7. Start the application:
+   ```bash
+   npm start
+   ```
+8. Open http://localhost:3000 in a browser.
+
+### Run Unit Tests
+```bash
+npm test
+```
+Database credentials are excluded from GitHub using '.gitignore'.
+
+## 8. Limitations
+- Simulated robot operations without physical robot integration
+- UV coverage and battery consumption are simulated estimates, not real world measurements
+- Clinical disinfection effectiveness is not validated
+- DFS does not guarantee shortest route
+- Staff login and access control are not implemented
+- Holiday planning provides date based advisories only and requires internet connectivity
+- Testing covered representative scenarios in a local development environment
+
+## 9. Conclusion
+Project demonstrates an API based information system for hospital robot disinfection workflows, including CRUD operations, robot simulation, results management and holiday based planning. Proof of concept was verified through manual API testing, frontend integration testing and automated unit testing.
+
+## 10. References
+### Organisation Research
+1. [Health Innovation Hub Ireland - Violet](https://hih.ie/products/disinfection-robot/)
+2. [Trinity College Dublin - Akara Robotics Hospital Deployment (2024)](https://www.tcd.ie/e3/news/akara-robotics-deploys-decontamination-robots-at-nhs-hospital/)
+3. [Akara Robotics - Technology](https://www.akara.ai/technology)
+
+### Technical Resources
+- [Node.js](https://nodejs.org/)
+- [Express.js](https://expressjs.com/)
+- [Microsoft SQL Server](https://learn.microsoft.com/en-us/sql/)
+- [Node MSSQL](https://www.npmjs.com/package/mssql)
+- [Dotenv](https://www.npmjs.com/package/dotenv)
+- [GitHub](https://github.com/)
+- [Nager.Date API](https://nagerholidays.com/)
+- [ChatGPT - OpenAI](https://chatgpt.com/)
+
+## 11. Attribution Summary
+AI assistance and external resources used in this project are acknowledged in [ATTRIBUTIONS.md](ATTRIBUTIONS.md).
