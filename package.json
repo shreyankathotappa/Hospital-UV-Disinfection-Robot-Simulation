@@ -4,8 +4,9 @@
   "description": "Hospital UV Disinfection Robot Workflow Simulation",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
+    "start": "node index.js",
+    "test": "node --test"
+},
   "repository": {
     "type": "git",
     "url": "git+https://github.com/shreyankathotappa/Hospital-UV-Disinfection-Robot-Simulation.git"
