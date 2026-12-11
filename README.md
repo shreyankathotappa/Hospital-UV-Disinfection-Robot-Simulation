@@ -86,13 +86,15 @@ Application implements functional requirements listed in Section 3.1 using simul
 Backend uses Node.js, Express.js and SQL Server with mssql package, a dedicated database login and protected environment variables. msnodesqlv8 driver was replaced with Tedious due to Windows Application Control restrictions. All six regression tests passed after migration.
 
 ### 4.2 CRUD Implementation
-| Module | API Endpoint | Operations |
-|---|---|---|
-| Hospital Rooms | /api/rooms | CRUD |
-| Disinfection Requests | /api/requests | CRUD |
-| Room Obstacles | /api/obstacles | CRUD |
-| Robot Configurations | /api/robots | CRUD |
-All modules use GET, POST, PUT and DELETE, with record IDs required for PUT and DELETE. Common features include parameterised queries, input validation and error handling.
+| Module | JavaScript File | API Endpoint | Operations |
+|---|---|---|---|
+| Hospital Rooms | rooms.js | /api/rooms | CRUD |
+| Disinfection Requests | requests.js | /api/requests | CRUD |
+| Room Obstacles | obstacles.js | /api/obstacles | CRUD |
+| Robot Configurations | robots.js | /api/robots | CRUD |
+
+Each CRUD module is implemented in separate JavaScript file, with API routes defined in 'index.js'. This improves code organisation, maintainability and unit testing. All modules use GET, POST, PUT and DELETE, with record IDs required for PUT and DELETE. Common features include parameterised queries, input validation and error handling.
+
 | Module | Specific Validations |
 |---|---|
 | Rooms | Dimensions (1–50), obstacle boundaries and foreign key protection |
@@ -135,11 +137,27 @@ Integration includes date validation, five second timeout and service failure ha
 | Robot Simulation API | 7 | Pass |
 | Frontend Integration | 9 | Pass |
 | Driver Migration Regression | 6 | Pass |
-| CRUD Refactoring Regression | 4 | Pass |
+| CRUD Refactoring Regression | 16 | Pass |
 | External API and Frontend | 8 | Pass |
-| Automated Unit Tests | 6 | Pass |
-| **Total** | **93** | **Pass** |
-Manual testing covered CRUD operations, invalid inputs, database constraints, robot readiness, simulation results, frontend updates and external service failures. Automated tests in 'rooms.test.js' covered all four Hospital Rooms CRUD handlers, invalid dimensions and missing records using mock database responses. Additional GET requests and initial data retrieval checks were performed separately.
+| External API Regression | 1 | Pass |
+| **Total Manual Checks** | **100** | **Pass** |
+
+Manual testing was performed across different development stages and covered CRUD operations,invalid inputs, database constraints, robot readiness, simulation results, frontend updates and external service failures.
+
+| Automated Test File | Tests | Result |
+|---|---:|---|
+| rooms.test.js | 6 | Pass |
+| requests.test.js | 6 | Pass |
+| obstacles.test.js | 6 | Pass |
+| robots.test.js | 6 | Pass |
+| simulation.test.js | 9 | Pass |
+| holiday.test.js | 5 | Pass |
+| **Total Automated Tests** | **38** | **Pass** |
+
+Automated unit tests were implemented using Node.js built in test runner and assertions. Mock database and external API responses were used to test CRUD functions, validation, robot simulation logic and holiday planning. All 38 automated tests passed in final test run using 'npm test'. Total of 138 manual checks and automated tests were completed. Additional GET requests and initial data retrieval checks were performed separately.
+
+### 4.7 Implementation and Testing Results
+Implementation and testing results for database operations, CRUD functions, data validation, robot simulation, frontend integration, external API integration and automated unit testing are available in [Project Results](Project%20Results/) folder.
 
 #### Simulation Results
 | Metric | Ward A | Theatre 1 |
@@ -174,6 +192,7 @@ Database uses Microsoft SQL Server with five related tables.
 | RoomObstacles | ObstacleID | RoomID |
 | RobotConfigurations | RobotID | - |
 | SimulationResults | ResultID | RequestID, RobotID |
+
 Data integrity is maintained through database constraints and transactions. Database structure and sample data are provided in 'Database.sql'.
 
 ## 7. Installation and Execution
