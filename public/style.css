@@ -1,0 +1,56 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+    background: #f4f4f4;
+}
+h1 {
+    color: #234567;
+}
+section {
+    background: white;
+    padding: 15px;
+    margin-bottom: 20px;
+    border: 1px solid #ccc;
+    overflow-x: auto;
+}
+input, select, button {
+    padding: 8px;
+    margin: 5px;
+}
+button {
+    background: #234567;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+table {
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+th, td {
+    border: 1px solid #ccc;
+    padding: 8px;
+    text-align: center;
+}
+th {
+    background: #e5e5e5;
+}
+.simulation-grid td {
+    width: 25px;
+    height: 25px;
+    padding: 0;
+}
+.obstacle {
+    background: #555;
+    color: white;
+}
+.visited {
+    background: lightgreen;
+}
+.unvisited {
+    background: white;
+}
+.robot {
+    background: royalblue;
+    color: white;
+}

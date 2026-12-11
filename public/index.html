@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital UV Disinfection Robot Simulation</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Hospital UV Disinfection Robot Simulation</h1>
+    <!-- Hospital Rooms -->
+    <section>
+        <h2>1. Hospital Rooms</h2>
+        <input type="number" id="roomID" placeholder="Room ID">
+        <input type="text" id="roomName" placeholder="Room Name">
+        <input type="text" id="roomType" placeholder="Room Type">
+        <input type="number" id="width" placeholder="Width">
+        <input type="number" id="length" placeholder="Length">
+        <div class="crud-buttons" data-module="rooms"></div>
+        <p id="roomMessage"></p>
+        <div id="roomTable"></div>
+    </section>
+    <!-- Disinfection Requests -->
+    <section>
+        <h2>2. Disinfection Requests</h2>
+        <input type="number" id="requestID" placeholder="Request ID">
+        <input type="number" id="requestRoomID" placeholder="Room ID">
+        <select id="requestStatus">
+            <option>Pending</option>
+            <option>In Progress</option>
+            <option>Completed</option>
+            <option>Failed</option>
+        </select>
+        <div class="crud-buttons" data-module="requests"></div>
+        <p id="requestMessage"></p>
+        <div id="requestTable"></div>
+        <h3>Disinfection Planning</h3>
+        <label for="planningDate">Proposed Date:</label>
+        <input type="date" id="planningDate">
+        <button onclick="checkPlanningDate()">Check Date</button>
+        <p id="planningMessage"></p>
+    </section>
+    <!-- Room Obstacles -->
+    <section>
+        <h2>3. Room Obstacles</h2>
+        <input type="number" id="obstacleID" placeholder="Obstacle ID">
+        <input type="number" id="obstacleRoomID" placeholder="Room ID">
+        <input type="text" id="obstacleName" placeholder="Obstacle Name">
+        <input type="number" id="positionX" placeholder="Position X">
+        <input type="number" id="positionY" placeholder="Position Y">
+        <div class="crud-buttons" data-module="obstacles"></div>
+        <p id="obstacleMessage"></p>
+        <div id="obstacleTable"></div>
+    </section>
+    <!-- Robot Configurations -->
+    <section>
+        <h2>4. Robot Configurations</h2>
+        <input type="number" id="robotID" placeholder="Robot ID">
+        <input type="text" id="robotName" placeholder="Robot Name">
+        <input type="number" id="batteryLevel" placeholder="Battery Level">
+        <select id="faultStatus">
+            <option value="false">No Fault</option>
+            <option value="true">Fault Detected</option>
+        </select>
+        <div class="crud-buttons" data-module="robots"></div>
+        <p id="robotMessage"></p>
+        <div id="robotTable"></div>
+    </section>
+    <!-- Robot Simulation -->
+    <section>
+        <h2>5. Robot Simulation</h2>
+        <input type="number" id="simulationRequestID" placeholder="Request ID">
+        <input type="number" id="simulationRobotID" placeholder="Robot ID">
+        <button onclick="startSimulation()">Run Simulation</button>
+        <p id="simulationMessage"></p>
+        <div id="simulationSummary"></div>
+        <div id="simulationGrid"></div>
+        <p>Estimated coverage is for simulation purposes only.</p>
+    </section>
+    <!-- Simulation History -->
+    <section>
+        <h2>6. Simulation Results History</h2>
+        <button onclick="getResults()">View Results</button>
+        <p id="resultsMessage"></p>
+        <div id="resultsTable"></div>
+    </section>
+    <script src="script.js"></script>
+</body>
+</html>
