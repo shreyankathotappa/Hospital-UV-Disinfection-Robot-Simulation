@@ -1,7 +1,7 @@
 # Assignment Cover Sheet
 **Student Name:** Shreyanka Thotappa Shetty  
 **Student Number:** 20105735  
-**Programme:** MSc in Information Systems with Computing 
+**Programme:** MSc in Information Systems with Computing   
 **Lecturer Name:** Paul Laird  
 **Module/Subject Title:** B9IS123 PROGRAMMING FOR INFORMATION SYSTEMS (B9IS123_2627_TMD1S)  
 **Assignment Title:** Hospital UV Disinfection Robot Workflow Simulation  
@@ -46,19 +46,7 @@ Akara Robotics developed Violet, a UV disinfection robot for healthcare environm
 | FR11 | Input Validation | Validate user inputs and display appropriate error messages |
 | FR12 | Disinfection Planning | Check proposed dates using an external public holiday API and provide staffing advisories |
 
-### 3.2 Non Functional Requirements
-| ID | Requirement | Description |
-|---|---|---|
-| NFR01 | Usability | Application should provide a simple and user friendly interface |
-| NFR02 | Performance | Application should respond to user actions without unnecessary delays |
-| NFR03 | Security | Database credentials should be protected and SQL queries should use parameters to prevent SQL injection |
-| NFR04 | Reliability | System should handle invalid inputs and errors without crashing |
-| NFR05 | Maintainability | Code should be simple, organised and easy to understand and modify |
-| NFR06 | Compatibility | Application should work on modern web browsers |
-| NFR07 | Data Integrity | Database should maintain valid and consistent records |
-| NFR08 | Privacy | Application should use simulated data without real patient information |
-
-### 3.3 System Requirements
+### 3.2 System Requirements
 A complete hospital robot disinfection system would include:
 - Hospital room and disinfection request management
 - Staff accounts and access control
@@ -69,10 +57,10 @@ A complete hospital robot disinfection system would include:
 - Disinfection history and reporting
 - Robot maintenance and fault alerts
 
-### 3.4 Proof of Concept Scope
+### 3.3 Proof of Concept Scope
 Application implements functional requirements listed in Section 3.1 using simulated data. Physical robot control, automatic charging, staff authentication and clinical safety validation are outside project scope.
 
-### 3.5 Data Requirements
+### 3.4 Data Requirements
 | Data | Details | Operations |
 |---|---|---|
 | Hospital Rooms | Room name, type, width and length | CRUD |
@@ -253,4 +241,4 @@ Project demonstrates an API based information system for hospital robot disinfec
 - [ChatGPT - OpenAI](https://chatgpt.com/)
 
 ## 11. Attribution Summary
-AI assistance and external resources used in this project are acknowledged in [ATTRIBUTIONS.md](ATTRIBUTIONS.md).
+AI assistance is acknowledged in [ATTRIBUTIONS.md](ATTRIBUTIONS.md).
