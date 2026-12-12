@@ -1,4 +1,4 @@
-# Assignment Cover Sheet
+# Hospital UV Disinfection Robot Workflow Simulation
 **Student Name:** Shreyanka Thotappa Shetty  
 **Student Number:** 20105735  
 **Programme:** MSc in Information Systems with Computing   
@@ -15,19 +15,18 @@ By submitting this assignment, I am confirming that:
 - I have read the College rules regarding academic integrity in the QAH Part B Section 3, and the Generative AI Guidelines, and understand that penalties will be applied accordingly if work is found not to be my/our own.
 - I understand that all work submitted may be code-matched report to show any similarities with other work.
 
-# Hospital UV Disinfection Robot Workflow Simulation
 ## 1. Introduction
 This web based information system simulates a hospital UV disinfection robot workflow. It supports room management, disinfection requests, obstacle management, robot configurations, navigation, estimated UV coverage and disinfection planning. Application is an independent academic proof of concept using simulated data without physical robot integration, patient information or clinical validation.
 
 ## 2. Organisation Background and Justification
 ### 2.1 Organisation Background
-Akara Robotics is a Dublin based healthcare robotics company that develops solutions, including UV disinfection robots for hospitals.
+Akara Robotics is a Dublin based healthcare robotics company that develops robotic solutions to support hospital operations. Its UV disinfection robot, Violet, uses autonomous navigation and UV-C technology to support hospital room disinfection. Company's work demonstrates the integration of robotics, automation and digital technologies in healthcare environments.
 
 ### 2.2 Reason for Selecting Organisation
-I selected Akara Robotics because its work demonstrates how robotics and information systems can support hospital operations. Application combines data management with a simulation of hospital robot disinfection workflows.
+Akara Robotics was chosen for this project as it demonstrates practical use of robotics and automation in healthcare. Hospital room disinfection involves managing room information, disinfection requests, robot readiness and operational results. This provides a practical opportunity to demonstrate how an API based information system can support hospital disinfection workflows by combining database management, robot simulation and results management.
 
 ### 2.3 Existing System and Workflow
-Akara Robotics developed Violet, a UV disinfection robot for healthcare environments [1]. In December 2024, Trinity College Dublin reported deployment of two Akara decontamination robots at Friarage Hospital, supporting cleaning staff through autonomous navigation and digital workflow management [2]. Akara's technology combines autonomous UV disinfection robots with digital room monitoring and workflow management [3]. Proposed application simulates selected aspects of this workflow without reproducing Akara's proprietary software.
+Akara Robotics developed Violet, a UV disinfection robot for healthcare environments [1]. In December 2024, Trinity College Dublin reported deployment of two Akara decontamination robots at Friarage Hospital, supporting cleaning staff through autonomous navigation and digital workflow management [2]. Akara's technology combines autonomous UV disinfection robots with digital room monitoring and workflow management [3]. This project is an independent academic simulation inspired by Akara Robotics and does not replicate company's actual software or robot control system.
 
 ## 3. System Requirements
 ### 3.1 Functional Requirements
@@ -47,7 +46,7 @@ Akara Robotics developed Violet, a UV disinfection robot for healthcare environm
 | FR12 | Disinfection Planning | Check proposed dates using an external public holiday API and provide staffing advisories |
 
 ### 3.2 System Requirements
-A complete hospital robot disinfection system would include:
+A complete hospital robot disinfection system would include following requirements, of which selected features are implemented in this proof of concept:
 - Hospital room and disinfection request management
 - Staff accounts and access control
 - Physical robot monitoring and control
@@ -57,7 +56,7 @@ A complete hospital robot disinfection system would include:
 - Disinfection history and reporting
 - Robot maintenance and fault alerts
 
-### 3.3 Proof of Concept Scope
+### 3.3 Project Scope
 Application implements functional requirements listed in Section 3.1 using simulated data. Physical robot control, automatic charging, staff authentication and clinical safety validation are outside project scope.
 
 ### 3.4 Data Requirements
@@ -67,7 +66,7 @@ Application implements functional requirements listed in Section 3.1 using simul
 | Disinfection Requests | Room, request date and status | CRUD |
 | Room Obstacles | Room, obstacle name and position | CRUD |
 | Robot Configurations | Robot name, battery level and fault status | CRUD |
-| Simulation Results | Request, robot, remaining battery, estimated UV coverage and outcome | Create, Read |
+| Simulation Results | Request ID, Robot ID, remaining battery, estimated UV coverage and outcome | Create, Read |
 
 ## 4. System Implementation
 ### 4.1 Backend Development
@@ -97,25 +96,29 @@ Simulation uses Depth First Search (DFS) for navigation and obstacle avoidance
 - Estimated UV coverage: percentage of free cells visited
 - SQL transactions maintain consistent results, request status and battery updates
 - Completed requests cannot be simulated again
+
 | Method | Endpoint | Operation |
 |---|---|---|
 | POST | /api/simulation | Run and save simulation |
 | GET | /api/results | Retrieve history |
 
 ### 4.4 Frontend Development
+Frontend was developed using HTML, CSS and JavaScript. It allows users to interact with application through API calls without reloading page.
 | File | Responsibility |
 |---|---|
 | public/index.html | User interface |
 | public/script.js | API calls and DOM updates |
 | public/style.css | Styling and grid visualisation |
+
 Express serves frontend using static middleware
 
 ### 4.5 External API Integration
-Nager.Date provides Irish public holiday data through 'holiday.js'. Application checks proposed disinfection dates and provides staffing advisories
-Endpoint: GET /api/holidays/:date
-Integration includes date validation, five second timeout and service failure handling
+Application integrates Nager.Date API to retrieve Irish public holiday data using 'holiday.js'. Users can check proposed disinfection dates to identify public holidays, weekends and standard working days. For public holidays and weekends, application displays a message advising users to confirm staff availability.
+API Endpoint:'GET /api/holidays/:date'
+Integration includes date validation, five second timeout and error handling when external service is unavailable.
 
 ### 4.6 Testing
+Manual testing was performed across different development stages and covered CRUD operations,invalid inputs, database constraints, robot readiness, simulation results, frontend updates and external service failures.
 | Test Category | Tests | Result |
 |---|---:|---|
 | Hospital Rooms API | 11 | Pass |
@@ -128,10 +131,9 @@ Integration includes date validation, five second timeout and service failure ha
 | CRUD Refactoring Regression | 16 | Pass |
 | External API and Frontend | 8 | Pass |
 | External API Regression | 1 | Pass |
-| **Total Manual Checks** | **100** | **Pass** |
+| **Total Manual Tests** | **100** | **Pass** |
 
-Manual testing was performed across different development stages and covered CRUD operations,invalid inputs, database constraints, robot readiness, simulation results, frontend updates and external service failures.
-
+Automated unit tests were implemented using Node.js built in test runner and assertions. Mock database and external API responses were used to test CRUD functions, validation, robot simulation logic and holiday planning. All 38 automated tests passed in final test run using 'npm test'. Total of 138 manual and automated tests were completed. Additional GET requests and initial data retrieval checks were performed separately.
 | Automated Test File | Tests | Result |
 |---|---:|---|
 | rooms.test.js | 6 | Pass |
@@ -142,11 +144,8 @@ Manual testing was performed across different development stages and covered CRU
 | holiday.test.js | 5 | Pass |
 | **Total Automated Tests** | **38** | **Pass** |
 
-Automated unit tests were implemented using Node.js built in test runner and assertions. Mock database and external API responses were used to test CRUD functions, validation, robot simulation logic and holiday planning. All 38 automated tests passed in final test run using 'npm test'. Total of 138 manual checks and automated tests were completed. Additional GET requests and initial data retrieval checks were performed separately.
-
-### 4.7 Implementation and Testing Results
-Implementation and testing results for database operations, CRUD functions, data validation, robot simulation, frontend integration, external API integration and automated unit testing are available in [Project Results](Project%20Results/) folder.
-
+### 4.7 Implementation and Test Results
+Implementation and test results for database operations, CRUD functions, data validation, robot simulation, frontend integration, external API integration and automated unit testing are available in [Project Results](Project%20Results/) folder.
 #### Simulation Results
 | Metric | Ward A | Theatre 1 |
 |---|---|---|
@@ -159,7 +158,7 @@ Implementation and testing results for database operations, CRUD functions, data
 
 ## 5. System Architecture
 
-Application uses a three tier architecture
+Application uses three tier architecture
 ```text
 Frontend (HTML, CSS, JavaScript)
               ↕
@@ -196,33 +195,21 @@ Data integrity is maintained through database constraints and transactions. Data
 3. Enable SQL Server Authentication and local TCP/IP on port 1433
 4. Create a SQL login with read and write permissions for project database
 5. Copy '.env.example' to '.env' and configure database credentials
-6. Install dependencies:
-   ```bash
-   npm install
-   ```
-7. Start the application:
-   ```bash
-   npm start
-   ```
-8. Open http://localhost:3000 in a browser.
+6. Install dependencies using 'npm install'
+7. Run application using 'npm start'
+8. Open http://localhost:3000 in browser
+'.env' file containing database credentials is excluded from Git using '.gitignore'.
 
 ### Run Unit Tests
-```bash
-npm test
-```
-Database credentials are excluded from GitHub using '.gitignore'.
+Run 'npm test' to execute automated unit tests
 
 ## 8. Limitations
-- Simulated robot operations without physical robot integration
 - UV coverage and battery consumption are simulated estimates, not real world measurements
-- Clinical disinfection effectiveness is not validated
 - DFS does not guarantee shortest route
-- Staff login and access control are not implemented
-- Holiday planning provides date based advisories only and requires internet connectivity
-- Testing covered representative scenarios in a local development environment
+- Holiday planning only provides date based suggestions and requires an internet connection
 
 ## 9. Conclusion
-Project demonstrates an API based information system for hospital robot disinfection workflows, including CRUD operations, robot simulation, results management and holiday based planning. Proof of concept was verified through manual API testing, frontend integration testing and automated unit testing.
+Project demonstrates an API based information system for hospital robot disinfection workflows, including CRUD operations, robot simulation, results management and holiday based planning. Application was tested through manual API testing, frontend integration testing and automated unit testing.
 
 ## 10. References
 ### Organisation Research
