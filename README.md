@@ -28,8 +28,11 @@ Akara Robotics was chosen for this project as it demonstrates practical use of r
 ### 2.3 Existing System and Workflow
 Akara Robotics developed Violet, a UV disinfection robot for healthcare environments [1]. In December 2024, Trinity College Dublin reported deployment of two Akara decontamination robots at Friarage Hospital, supporting cleaning staff through autonomous navigation and digital workflow management [2]. Akara's technology combines autonomous UV disinfection robots with digital room monitoring and workflow management [3]. This project is an independent academic simulation inspired by Akara Robotics and does not replicate company's actual software or robot control system.
 
-## 3. System Requirements
-### 3.1 Functional Requirements
+## 3. Project Scope
+Project focuses on developing an API based information system to support hospital room disinfection workflows using simulated data. Application allows users to manage hospital rooms, disinfection requests, room obstacles and robot configurations through web interface. It checks robot readiness, simulates navigation and obstacle avoidance and records remaining battery level, estimated UV coverage and simulation outcome. Users can also view previous simulation results and check public holidays and weekends to support disinfection planning. As project focuses on demonstrating disinfection workflow through software simulation, it does not include physical robot control, automatic charging, real time obstacle detection, staff authentication or clinical safety validation.
+
+## 4. System Requirements
+### 4.1 Functional Requirements
 | ID | Requirement | Description |
 |---|---|---|
 | FR01 | Hospital Room Management | Create, view, update and delete hospital room details |
@@ -45,7 +48,7 @@ Akara Robotics developed Violet, a UV disinfection robot for healthcare environm
 | FR11 | Input Validation | Validate user inputs and display appropriate error messages |
 | FR12 | Disinfection Planning | Check proposed dates using an external public holiday API and provide staffing advisories |
 
-### 3.2 System Requirements
+### 4.2 System Requirements
 A complete hospital robot disinfection system would include following requirements, of which selected features are implemented in this proof of concept:
 - Hospital room and disinfection request management
 - Staff accounts and access control
@@ -56,10 +59,7 @@ A complete hospital robot disinfection system would include following requiremen
 - Disinfection history and reporting
 - Robot maintenance and fault alerts
 
-### 3.3 Project Scope
-Application implements functional requirements listed in Section 3.1 using simulated data. Physical robot control, automatic charging, staff authentication and clinical safety validation are outside project scope.
-
-### 3.4 Data Requirements
+### 4.3 Data Requirements
 | Data | Details | Operations |
 |---|---|---|
 | Hospital Rooms | Room name, type, width and length | CRUD |
@@ -68,11 +68,11 @@ Application implements functional requirements listed in Section 3.1 using simul
 | Robot Configurations | Robot name, battery level and fault status | CRUD |
 | Simulation Results | Request ID, Robot ID, remaining battery, estimated UV coverage and outcome | Create, Read |
 
-## 4. System Implementation
-### 4.1 Backend Development
+## 5. System Implementation
+### 5.1 Backend Development
 Backend uses Node.js, Express.js and SQL Server with mssql package, a dedicated database login and protected environment variables. msnodesqlv8 driver was replaced with Tedious due to Windows Application Control restrictions. All six regression tests passed after migration.
 
-### 4.2 CRUD Implementation
+### 5.2 CRUD Implementation
 | Module | JavaScript File | API Endpoint | Operations |
 |---|---|---|---|
 | Hospital Rooms | rooms.js | /api/rooms | CRUD |
@@ -89,7 +89,7 @@ Each CRUD module is implemented in separate JavaScript file, with API routes def
 | Obstacles | Valid coordinates, room boundaries and duplicate positions |
 | Robots | Battery level (0–100), Boolean fault status and foreign key protection |
 
-### 4.3 Robot Simulation
+### 5.3 Robot Simulation
 Simulation uses Depth First Search (DFS) for navigation and obstacle avoidance
 - Minimum starting battery: 20%, with no active fault
 - Battery consumption: 1% every five movements
@@ -102,7 +102,7 @@ Simulation uses Depth First Search (DFS) for navigation and obstacle avoidance
 | POST | /api/simulation | Run and save simulation |
 | GET | /api/results | Retrieve history |
 
-### 4.4 Frontend Development
+### 5.4 Frontend Development
 Frontend was developed using HTML, CSS and JavaScript. It allows users to interact with application through API calls without reloading page.
 | File | Responsibility |
 |---|---|
@@ -112,13 +112,13 @@ Frontend was developed using HTML, CSS and JavaScript. It allows users to intera
 
 Express serves frontend using static middleware
 
-### 4.5 External API Integration
+### 5.5 External API Integration
 Application integrates Nager.Date API to retrieve Irish public holiday data using 'holiday.js'. Users can check proposed disinfection dates to identify public holidays, weekends and standard working days. For public holidays and weekends, application displays a message advising users to confirm staff availability.
 API Endpoint:'GET /api/holidays/:date'
 Integration includes date validation, five second timeout and error handling when external service is unavailable.
 
-### 4.6 Testing
-Manual testing was performed across different development stages and covered CRUD operations,invalid inputs, database constraints, robot readiness, simulation results, frontend updates and external service failures.
+### 5.6 Testing
+Manual testing was performed across different development stages and covered CRUD operations, invalid inputs, database constraints, robot readiness, simulation results, frontend updates and external service failures.
 | Test Category | Tests | Result |
 |---|---:|---|
 | Hospital Rooms API | 11 | Pass |
@@ -144,7 +144,7 @@ Automated unit tests were implemented using Node.js built in test runner and ass
 | holiday.test.js | 5 | Pass |
 | **Total Automated Tests** | **38** | **Pass** |
 
-### 4.7 Implementation and Test Results
+### 5.7 Implementation and Test Results
 Implementation and test results for database operations, CRUD functions, data validation, robot simulation, frontend integration, external API integration and automated unit testing are available in [Project Results](Project%20Results/) folder.
 #### Simulation Results
 | Metric | Ward A | Theatre 1 |
@@ -156,7 +156,7 @@ Implementation and test results for database operations, CRUD functions, data va
 | Remaining battery | 87% | 65% |
 | Outcome | Completed | Completed |
 
-## 5. System Architecture
+## 6. System Architecture
 
 Application uses three tier architecture
 ```text
@@ -170,7 +170,7 @@ Backend (Node.js and Express.js) ↔ Nager.Date API
 ```
 Frontend uses Fetch API to communicate with backend and updates DOM without reloading page. Backend manages database operations and retrieves external public holiday data.
 
-## 6. Database Design
+## 7. Database Design
 Database uses Microsoft SQL Server with five related tables.
 | Table | Primary Key | Foreign Keys |
 |---|---|---|
@@ -182,7 +182,7 @@ Database uses Microsoft SQL Server with five related tables.
 
 Data integrity is maintained through database constraints and transactions. Database structure and sample data are provided in 'Database.sql'.
 
-## 7. Installation and Execution
+## 8. Installation and Execution
 ### Prerequisites
 - Node.js and npm
 - Microsoft SQL Server Express
@@ -198,20 +198,21 @@ Data integrity is maintained through database constraints and transactions. Data
 6. Install dependencies using 'npm install'
 7. Run application using 'npm start'
 8. Open http://localhost:3000 in browser
+
 '.env' file containing database credentials is excluded from Git using '.gitignore'.
 
 ### Run Unit Tests
 Run 'npm test' to execute automated unit tests
 
-## 8. Limitations
+## 9. Limitations
 - UV coverage and battery consumption are simulated estimates, not real world measurements
 - DFS does not guarantee shortest route
 - Holiday planning only provides date based suggestions and requires an internet connection
 
-## 9. Conclusion
-Project demonstrates an API based information system for hospital robot disinfection workflows, including CRUD operations, robot simulation, results management and holiday based planning. Application was tested through manual API testing, frontend integration testing and automated unit testing.
+## 10. Conclusion
+Project demonstrates an API based information system that supports hospital robot disinfection workflows. Application connects hospital room information, disinfection requests and robot configurations to simulate disinfection process. Simulation results help users to understand robot performance in terms of battery consumption, estimated UV coverage and simulation outcome. Manual API testing, frontend integration testing and automated unit testing were carried out to verify implemented functionality. Test results show that the application works as expected within defined project scope. Overall, project demonstrates how database management, API integration and robot simulation can be combined to support planning, management and monitoring of hospital room disinfection through a single application.
 
-## 10. References
+## 11. References
 ### Organisation Research
 1. [Health Innovation Hub Ireland - Violet](https://hih.ie/products/disinfection-robot/)
 2. [Trinity College Dublin - Akara Robotics Hospital Deployment (2024)](https://www.tcd.ie/e3/news/akara-robotics-deploys-decontamination-robots-at-nhs-hospital/)
@@ -227,5 +228,5 @@ Project demonstrates an API based information system for hospital robot disinfec
 - [Nager.Date API](https://nagerholidays.com/)
 - [ChatGPT - OpenAI](https://chatgpt.com/)
 
-## 11. Attribution Summary
+## 12. Attribution Summary
 AI assistance is acknowledged in [ATTRIBUTIONS.md](ATTRIBUTIONS.md).
